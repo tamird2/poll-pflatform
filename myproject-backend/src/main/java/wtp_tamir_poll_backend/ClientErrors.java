@@ -15,17 +15,10 @@ public class ClientErrors {
         return log(new ResponseStatusException(HttpStatus.UNAUTHORIZED, "valid Basic credentials required"));
     }
 
-    public static ResponseStatusException schoolNotFound(long id) {
+    public static ResponseStatusException pollNotFound(long id) {
         return log(new ResponseStatusException(HttpStatus.NOT_FOUND, "school with id " + id));
     }
 
-    public static ResponseStatusException dishNotFound(long id) {
-        return log(new ResponseStatusException(HttpStatus.NOT_FOUND, "dish with id " + id));
-    }
-
-    public static ResponseStatusException commentNotFound(long id) {
-        return log(new ResponseStatusException(HttpStatus.NOT_FOUND, "comment with id " + id));
-    }
 
     public static ResponseStatusException userNotFound(String name) {
         return log(new ResponseStatusException(HttpStatus.NOT_FOUND, "user with name " + name));
@@ -35,12 +28,20 @@ public class ClientErrors {
         return log(new ResponseStatusException(HttpStatus.BAD_REQUEST, "user name already taken: " + name));
     }
 
-    public static ResponseStatusException schoolNameTaken(String name) {
-        return log(new ResponseStatusException(HttpStatus.BAD_REQUEST, "school name already taken: " + name));
+    public static ResponseStatusException pollTitleTaken(String name) {
+        return log(new ResponseStatusException(HttpStatus.BAD_REQUEST, "Poll name already taken: " + name));
     }
 
-    public static ResponseStatusException dishNameTaken(String name) {
-        return log(new ResponseStatusException(HttpStatus.BAD_REQUEST, "dish name already taken: " + name));
+    public static ResponseStatusException userAlreadyInvited(String name) {
+        return log(new ResponseStatusException(HttpStatus.BAD_REQUEST, "this user is already invited: " + name));
+    }
+
+    public static ResponseStatusException notOwner() {
+        return log(new ResponseStatusException(HttpStatus.BAD_REQUEST, "you are not the poll owner, cant change status" ));
+    }
+
+    public static ResponseStatusException cantInviteOwner(String name) {
+        return log(new ResponseStatusException(HttpStatus.BAD_REQUEST, "you cant invite yourself: " + name));
     }
 
     private static ResponseStatusException log(ResponseStatusException e) {

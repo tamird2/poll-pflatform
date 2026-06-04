@@ -18,6 +18,9 @@ import wtp_tamir_poll_backend.dtos.CreateAppUserDto;
 import wtp_tamir_poll_backend.entities.AppUser;
 import wtp_tamir_poll_backend.repositories.AppUserRepository;
 
+import java.util.List;
+import java.util.stream.StreamSupport;
+
 
 @Service public class AppUserService implements UserDetailsService {
     private final AppUserRepository appUserRepo;
@@ -28,6 +31,10 @@ import wtp_tamir_poll_backend.repositories.AppUserRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
+
+    public List<AppUserDto> list() {
+        return StreamSupport.stream(appUserRepo.findAll().spliterator(), false).map(this::toDto).toList();
+    }
 
     private AppUser toEntity(CreateAppUserDto createAppUser) {
         String encodedPassword = passwordEncoder.encode(createAppUser.password());
