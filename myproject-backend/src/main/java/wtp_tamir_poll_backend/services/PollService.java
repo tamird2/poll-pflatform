@@ -59,9 +59,20 @@ public class PollService {
         pollRepo.deleteById(pollId);
     }
 
+    // needs fixing
     public List<PollDto> listInvited() {
         return StreamSupport.stream(pollRepo.findAll().spliterator(), false).map(this::toDto).toList();
     }
+
+    // get poll by id
+
+    // POST /polls/{pollId}/participate
+
+    //GET /polls/{pollId}/results
+
+    // GET /polls/{pollId}/aggregate — view aggregate results (creator only, finished poll)
+
+    
 
     public PollDto create(CreatePollDto createPollDto) {
         Poll poll = toEntity(createPollDto);
