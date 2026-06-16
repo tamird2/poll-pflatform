@@ -22,32 +22,32 @@ import java.util.List;
     }
 
     @SecurityRequirement(name = "basicAuth")
-    @GetMapping(value="users", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value="/users", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<AppUserDto> listUsers() {
         return userService.list();
     }
 
     @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping(value = "users", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/users", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
     public AppUserDto createUser(@RequestBody CreateAppUserDto createAppUser) {
         return userService.create(createAppUser);
     }
 
     @SecurityRequirement(name = "basicAuth")
-    @GetMapping(value="users/current", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value="/users/current", produces = MediaType.APPLICATION_JSON_VALUE)
     public AppUserDto getCurrentUser() {
         return userService.getCurrent();
     }
 
     @SecurityRequirement(name = "basicAuth")
-    @GetMapping(value="users/{userName}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value="/users/{userName}", produces = MediaType.APPLICATION_JSON_VALUE)
     public AppUserDto getUser(@PathVariable String userName) {
         return userService.get(userName);
     }
 
     @SecurityRequirement(name = "basicAuth")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @DeleteMapping(value = "users/{userName}")
+    @DeleteMapping(value = "/users/{userName}")
     public void deleteUser(@PathVariable String userName) {
         userService.delete(userName);
     }

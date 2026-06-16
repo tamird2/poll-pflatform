@@ -10,10 +10,10 @@ public class Question {
     @Id @GeneratedValue private Long questionId;
 
     private String questionString;
-    private int questionIndex; // 1-based
+    private int questionIndex; // starts with 1
     private QuestionType questionType;
 
-    @ManyToOne // ai
+    @ManyToOne
     @JoinColumn(name = "pole_id")
     private Poll poll;
 
@@ -38,4 +38,8 @@ public class Question {
     public void setPoll(Poll poll) {
         this.poll = poll;
     }
+
+    public QuestionType getQuestionType() { return questionType; }
+    public String getQuestionString() { return questionString; }
+
 }

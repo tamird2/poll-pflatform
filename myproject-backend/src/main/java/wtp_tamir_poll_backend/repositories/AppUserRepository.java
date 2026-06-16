@@ -8,7 +8,5 @@ import java.util.Optional;
 
 @Repository
 public interface AppUserRepository extends CrudRepository<AppUser, Long> {
-    Optional<AppUser> findByUserId(long userId);
     Optional<AppUser> findByUserName(String userName);
-
 }

@@ -5,11 +5,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import wtp_tamir_poll_backend.ClientErrors;
-import wtp_tamir_poll_backend.dtos.AppUserDto;
-import wtp_tamir_poll_backend.dtos.CreateAppUserDto;
-import wtp_tamir_poll_backend.dtos.CreateQuestionDto;
-import wtp_tamir_poll_backend.dtos.QuestionDto;
+import wtp_tamir_poll_backend.dtos.*;
 import wtp_tamir_poll_backend.entities.AppUser;
+import wtp_tamir_poll_backend.entities.Poll;
 import wtp_tamir_poll_backend.entities.Question;
 import wtp_tamir_poll_backend.repositories.AppUserRepository;
 import wtp_tamir_poll_backend.repositories.PollRepository;
@@ -37,19 +35,8 @@ public QuestionService(QuestionRepository questionRepo, PollRepository pollRepo)
     }
 
     private QuestionDto toDto(Question question) {
-        return new QuestionDto(question.getQuestionId());
+        return new QuestionDto(question.getQuestionId(), question.getQuestionString(), question.getQuestionType());
     }
-
-    @Transactional
-    public void delete(long questionId) {
-        if (!questionRepo.existsById(questionId)) {
-            throw ClientErrors.pollNotFound(questionId); // needs to be fixed***
-        }
-        questionRepo.deleteById(questionId);
-    }
-
-
-
 
 
 }

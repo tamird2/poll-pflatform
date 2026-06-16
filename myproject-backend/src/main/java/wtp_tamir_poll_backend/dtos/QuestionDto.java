@@ -1,4 +1,5 @@
 package wtp_tamir_poll_backend.dtos;
 
-public record QuestionDto(long questionId) {
-}
+import wtp_tamir_poll_backend.QuestionType;
+
+public record QuestionDto(long questionId, String questionString, QuestionType questionType) {}
