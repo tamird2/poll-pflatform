@@ -15,8 +15,6 @@ import wtp_tamir_poll_backend.repositories.QuestionRepository;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.StreamSupport;
 
 @Service
 public class PollService {
@@ -108,7 +106,9 @@ public class PollService {
 
     public PollDto create(CreatePollDto createPollDto) {
         Poll poll = toEntity(createPollDto);
-        System.out.println("Creating poll with title: " + poll.getTitle());
+        if (poll.getDueDate().compareTo(LocalDate.now())<= 1) {
+            throw ClientErrors.dateAlreadyEnded();
+        }
 
         try {
             pollRepo.save(poll);

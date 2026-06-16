@@ -9,6 +9,7 @@ import wtp_tamir_poll_backend.services.ParticipationService;
 import wtp_tamir_poll_backend.services.PollService;
 
 import java.util.List;
+
 @RestController
 public class PollController {
     private final PollService pollService;

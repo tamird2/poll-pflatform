@@ -2,16 +2,11 @@ package wtp_tamir_poll_backend.entities;
 
 import jakarta.persistence.*;
 
-import java.util.List;
-
-import static jakarta.persistence.FetchType.EAGER;
-
 @Entity
 public class AppUser {
     @Id @GeneratedValue private long id;
     @Column(unique = true) private String userName;
     private String encodedPassword;
-    @ElementCollection(fetch = EAGER) @CollectionTable private List<String> roles;
 
     public AppUser() { }
 
@@ -32,6 +27,12 @@ public class AppUser {
         return encodedPassword;
     }
 
+    public void changeNameDelete(){
+        userName = "deleted user: " + userName;
+    }
 
+    public void changePasswordDelete(){
+        encodedPassword = "secret!@#$4" + getUserId();
+    }
 }
 

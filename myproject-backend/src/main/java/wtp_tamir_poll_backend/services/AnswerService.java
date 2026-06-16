@@ -1,21 +1,16 @@
 package wtp_tamir_poll_backend.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import wtp_tamir_poll_backend.ClientErrors;
 import wtp_tamir_poll_backend.dtos.*;
 import wtp_tamir_poll_backend.entities.*;
-import wtp_tamir_poll_backend.repositories.AppUserRepository;
 import wtp_tamir_poll_backend.repositories.ParticipationRepository;
 import wtp_tamir_poll_backend.repositories.PollRepository;
 import wtp_tamir_poll_backend.repositories.AnswerRepository;
 
 import java.time.LocalDate;
-import java.util.Optional;
-
 
 @Service
 public class AnswerService {

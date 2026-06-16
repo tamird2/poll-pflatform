@@ -70,5 +70,10 @@ public class ClientErrors {
         return new ResponseStatusException(HttpStatus.NOT_FOUND, "participation with id " + id + " not found");
     }
 
+    public static ResponseStatusException dateAlreadyEnded() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "date already ended");
+    }
+
+
 
 }

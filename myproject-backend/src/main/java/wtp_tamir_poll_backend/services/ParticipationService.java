@@ -10,7 +10,6 @@ import wtp_tamir_poll_backend.entities.Participation;
 import wtp_tamir_poll_backend.repositories.*;
 import wtp_tamir_poll_backend.repositories.ParticipationRepository;
 
-
 @Service public class ParticipationService {
 
     private final ParticipationRepository participationRepo;

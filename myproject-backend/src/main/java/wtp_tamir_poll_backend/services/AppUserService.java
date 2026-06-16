@@ -21,7 +21,6 @@ import wtp_tamir_poll_backend.repositories.AppUserRepository;
 import java.util.List;
 import java.util.stream.StreamSupport;
 
-
 @Service public class AppUserService implements UserDetailsService {
     private final AppUserRepository appUserRepo;
     private final PasswordEncoder passwordEncoder;
@@ -92,7 +91,8 @@ import java.util.stream.StreamSupport;
     public void delete(String userName) {
         AppUser user = appUserRepo.findByUserName(userName)
                 .orElseThrow(() -> ClientErrors.userNotFound(userName));
-        appUserRepo.delete(user);
+        user.changeNameDelete();
+        user.changePasswordDelete();
     }
 
 

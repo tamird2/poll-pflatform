@@ -72,6 +72,7 @@ public class Poll {
     public void setAnonymous(boolean anonymous) {
         this.anonymous = anonymous;
     }
+
 }
 
 

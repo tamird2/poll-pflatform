@@ -2,8 +2,6 @@ package wtp_tamir_poll_backend.entities;
 
 import jakarta.persistence.*;
 import wtp_tamir_poll_backend.ParticipationStatus;
-import wtp_tamir_poll_backend.PollStatus;
-import wtp_tamir_poll_backend.dtos.CreateAnswerDto;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,13 +39,6 @@ public class Participation {
         this.participator = participator;
     }
 
-    public Participation(Poll poll, AppUser participator, ParticipationStatus status, Long participationId, List<Answer> answers) {
-        this.poll = poll;
-        this.participator = participator;
-        this.status = status;
-        this.participationId = participationId;
-        this.answers = answers;
-    }
 
     public List<Answer> getAnswers() {
         return answers;

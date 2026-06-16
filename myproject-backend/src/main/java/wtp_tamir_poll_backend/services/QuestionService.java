@@ -1,20 +1,11 @@
 package wtp_tamir_poll_backend.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import wtp_tamir_poll_backend.ClientErrors;
 import wtp_tamir_poll_backend.dtos.*;
-import wtp_tamir_poll_backend.entities.AppUser;
-import wtp_tamir_poll_backend.entities.Poll;
 import wtp_tamir_poll_backend.entities.Question;
-import wtp_tamir_poll_backend.repositories.AppUserRepository;
 import wtp_tamir_poll_backend.repositories.PollRepository;
 import wtp_tamir_poll_backend.repositories.QuestionRepository;
-import wtp_tamir_poll_backend.QuestionType;
-
-import java.util.Optional;
 
 
 @Service

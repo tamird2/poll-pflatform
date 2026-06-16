@@ -1,6 +1,5 @@
 package wtp_tamir_poll_backend.repositories;
 
-import jakarta.servlet.http.Part;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 import wtp_tamir_poll_backend.entities.AppUser;
