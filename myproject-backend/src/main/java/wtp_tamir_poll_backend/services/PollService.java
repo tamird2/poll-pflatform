@@ -57,7 +57,10 @@ public class PollService {
                 poll.getStatus(),
                 poll.getQuestions().size(),
                 poll.isAnonymous(),
-                poll.getCreator().getUserName()
+                poll.getCreator().getUserName(),
+                poll.getQuestions().stream()
+                        .map(q -> new QuestionDto(q.getQuestionId(), q.getQuestionString(), q.getQuestionType()))
+                        .toList()
         );
     }
 
@@ -106,7 +109,7 @@ public class PollService {
 
     public PollDto create(CreatePollDto createPollDto) {
         Poll poll = toEntity(createPollDto);
-        if (poll.getDueDate().compareTo(LocalDate.now())<= 1) {
+        if (poll.getDueDate().isBefore(LocalDate.now())) {
             throw ClientErrors.dateAlreadyEnded();
         }
 

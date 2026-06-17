@@ -1,3 +1,5 @@
+package Controllers;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,14 +23,6 @@ public class AppUserControllerTest extends ControllerTestBase {
 
 
     @Test
-    public void testUniqueName() {
-        appUserController.createUser(new CreateAppUserDto("user42", "9876"));
-        appUserController.createUser(new CreateAppUserDto("user42", "9876"));
-        assertThrows(ResponseStatusException.class, () ->
-                appUserController.createUser(new CreateAppUserDto("user42", "8765")));
-    }
-
-    @Test
     public void testGetCurrent() {
         assertThrows(ResponseStatusException.class, () -> appUserController.getCurrentUser());
 
@@ -49,6 +43,17 @@ public class AppUserControllerTest extends ControllerTestBase {
         assertThrows(ResponseStatusException.class, () -> appUserController.getUser("user42"));
     }
 
-    // more....
+
+    @Test
+    public void testUniqueName() {
+        appUserController.createUser(new CreateAppUserDto("user42", "9876"));
+        appUserController.createUser(new CreateAppUserDto("user42", "9876"));
+        assertThrows(ResponseStatusException.class, () ->
+                appUserController.createUser(new CreateAppUserDto("user42", "8765")));
+    }
+
+
+    // more.... fix***
+
 
 }
