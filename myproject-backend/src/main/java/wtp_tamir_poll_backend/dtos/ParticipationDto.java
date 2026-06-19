@@ -1,3 +1,0 @@
-package wtp_tamir_poll_backend.dtos;
-
-public record ParticipationDto(long participationId) {}

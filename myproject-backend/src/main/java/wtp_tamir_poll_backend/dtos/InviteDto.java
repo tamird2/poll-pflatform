@@ -1,5 +1,0 @@
-package wtp_tamir_poll_backend.dtos;
-
-import java.util.List;
-
-public record InviteDto(List<String> userNames) {}
