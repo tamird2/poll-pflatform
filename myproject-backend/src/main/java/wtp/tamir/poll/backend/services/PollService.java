@@ -82,6 +82,7 @@ public class PollService {
         AppUser currentUser = appUserService.getCurrentUserEntity();
         return pollRepo.findByInvitedUsersContainingOrderByDueDateDesc(currentUser)
                 .stream()
+                .filter(poll -> !participationService.hasParticipated(poll, currentUser))
                 .map(this::toDto)
                 .toList();
     }
@@ -118,6 +119,7 @@ public class PollService {
         try {
             pollRepo.save(poll);
         } catch (DataIntegrityViolationException e) {
+
             throw ClientErrors.pollTitleTaken(poll.getTitle());
         }
         return toDto(poll);

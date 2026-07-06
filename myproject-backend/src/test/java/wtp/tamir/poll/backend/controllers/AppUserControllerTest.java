@@ -37,6 +37,7 @@ public class AppUserControllerTest extends ControllerTestBase {
 
         assertEquals("user4", user.name());
 
+        authenticateAs("user4");
         appUserController.deleteUser("user4");
 
         assertThrows(ResponseStatusException.class, () -> appUserController.getUser("user4"));

@@ -53,6 +53,14 @@ public class ClientErrors {
         return new ResponseStatusException(HttpStatus.NOT_FOUND, "question with id " + id + " not found");
     }
 
+    public static ResponseStatusException missingAnswers() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "all questions must be answered");
+    }
+
+    public static ResponseStatusException cantDeleteOtherUser() {
+        return new ResponseStatusException(HttpStatus.FORBIDDEN, "you can only delete your own account");
+    }
+
 
     public static ResponseStatusException pollNotFinished() {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, "poll is not finished yet");

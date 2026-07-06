@@ -54,6 +54,15 @@ import wtp.tamir.poll.backend.repositories.ParticipationRepository;
         if (participationRepo.existsByPollAndParticipator(poll, currentUser)) {
             throw ClientErrors.alreadyParticipated();
         }
+
+        for (Question question : poll.getQuestions()) {
+            boolean answered = createParticipationDto.answers().stream()
+                    .anyMatch(a -> a.questionId() == question.getQuestionId());
+            if (!answered) {
+                throw ClientErrors.missingAnswers();
+            }
+        }
+
         Participation participation = new Participation(poll, currentUser);
         participationRepo.save(participation);
 
@@ -80,6 +89,10 @@ import wtp.tamir.poll.backend.repositories.ParticipationRepository;
 
     public ParticipationDto toDto(Participation Participation) {
         return new ParticipationDto(Participation.getParticipationId());
+    }
+
+    public boolean hasParticipated(Poll poll, AppUser user) {
+        return participationRepo.existsByPollAndParticipator(poll, user);
     }
 
 

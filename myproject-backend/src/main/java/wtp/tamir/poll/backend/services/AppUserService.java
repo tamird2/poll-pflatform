@@ -91,6 +91,9 @@ import java.util.stream.StreamSupport;
     public void delete(String userName) {
         AppUser user = appUserRepo.findByUserName(userName)
                 .orElseThrow(() -> ClientErrors.userNotFound(userName));
+        if (!user.getUserName().equals(getCurrentUserEntity().getUserName())) {
+            throw ClientErrors.cantDeleteOtherUser();
+        }
         user.changeNameDelete();
         user.changePasswordDelete();
     }
