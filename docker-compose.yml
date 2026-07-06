@@ -1,0 +1,40 @@
+services:
+  db:
+    container_name: db
+    image: mariadb
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: asdf1234
+    volumes:
+      - ./db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mariadb-admin" ,"ping", "-h", "localhost", "--password=asdf1234"]
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "7070:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+  backend:
+    container_name: myproject-backend
+    build:
+      context: myproject-backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=db
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    container_name: myproject-frontend
+    build:
+      context: myproject-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
