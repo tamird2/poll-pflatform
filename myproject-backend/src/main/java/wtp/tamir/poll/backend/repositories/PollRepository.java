@@ -10,6 +10,7 @@ import java.util.Optional;
 
 public interface PollRepository extends CrudRepository<Poll, Long> {
     Optional<Poll> findByPollId(long pollId);
+    Optional<Poll> findByTitle(String title);
     List<Poll> findByCreator(AppUser creator);
     List<Poll> findByInvitedUsersContainingOrderByDueDateDesc(AppUser user);
 }

@@ -134,6 +134,10 @@ public class PollService {
                 throw ClientErrors.notOwner();
             }
 
+            pollRepo.findByTitle(updatePollDto.title())
+                    .filter(existing -> !existing.getPollId().equals(pollId))
+                    .ifPresent(existing -> { throw ClientErrors.pollTitleTaken(updatePollDto.title()); });
+
             poll.setTitle(updatePollDto.title());
             poll.setDescription(updatePollDto.description());
             poll.setDueDate(updatePollDto.dueDate());
@@ -145,6 +149,9 @@ public class PollService {
     public PollDto invite(long pollId, InviteDto inviteDto) {
 
         Poll poll = pollRepo.findByPollId(pollId).orElseThrow(() -> ClientErrors.pollNotFound(pollId));
+        if (Long.compare(poll.getCreator().getUserId(), appUserService.getCurrentUserEntity().getUserId()) != 0) {
+            throw ClientErrors.notOwner();
+        }
 
         for (String userName : inviteDto.userNames()) {
             AppUser appUser = appUserRepo.findByUserName(userName).orElseThrow(() -> ClientErrors.userNotFound(userName));
