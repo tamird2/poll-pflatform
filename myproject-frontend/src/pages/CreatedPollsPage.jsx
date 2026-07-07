@@ -21,7 +21,7 @@ export default function CreatedPollsPage() {
     }
 
     return <>
-        <h2>Created Polls</h2>
+        <h2>My Polls</h2>
         <button className="btn btn-primary mb-3" onClick={() => navigate("/polls/create")}>Create New Poll</button>
         <table className="table table-striped table-borderless">
             <thead><tr>
