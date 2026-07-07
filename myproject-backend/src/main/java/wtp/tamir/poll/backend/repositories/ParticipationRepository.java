@@ -6,8 +6,6 @@ import wtp.tamir.poll.backend.entities.AppUser;
 import wtp.tamir.poll.backend.entities.Participation;
 import wtp.tamir.poll.backend.entities.Poll;
 
-import java.util.Optional;
-
 
 @Repository
 public interface ParticipationRepository extends CrudRepository<Participation, Long> {

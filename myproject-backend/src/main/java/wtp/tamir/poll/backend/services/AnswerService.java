@@ -2,16 +2,13 @@ package wtp.tamir.poll.backend.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import wtp.tamir.poll.backend.ClientErrors;
 import wtp.tamir.poll.backend.dtos.CreateAnswerDto;
 import wtp.tamir.poll.backend.entities.Answer;
 import wtp.tamir.poll.backend.entities.Participation;
-import wtp.tamir.poll.backend.dtos.*;
-import wtp.tamir.poll.backend.entities.*;
+import wtp.tamir.poll.backend.repositories.AnswerRepository;
 import wtp.tamir.poll.backend.repositories.ParticipationRepository;
 import wtp.tamir.poll.backend.repositories.PollRepository;
-import wtp.tamir.poll.backend.repositories.AnswerRepository;
 
 import java.time.LocalDate;
 

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import wtp.tamir.poll.backend.ClientErrors;
 import wtp.tamir.poll.backend.PollStatus;
+import wtp.tamir.poll.backend.QuestionType;
 import wtp.tamir.poll.backend.dtos.CreateParticipationDto;
 import wtp.tamir.poll.backend.dtos.ParticipationDto;
 import wtp.tamir.poll.backend.entities.AppUser;
@@ -60,6 +61,15 @@ import wtp.tamir.poll.backend.repositories.ParticipationRepository;
                     .anyMatch(a -> a.questionId() == question.getQuestionId());
             if (!answered) {
                 throw ClientErrors.missingAnswers();
+            }
+        }
+
+        for (CreateAnswerDto createAnswerDto : createParticipationDto.answers()) {
+            Question question = questionRepo.findById(createAnswerDto.questionId())
+                    .orElseThrow(() -> ClientErrors.questionNotFound(createAnswerDto.questionId()));
+            if (question.getQuestionType() == QuestionType.INT_QUESTION
+                    && (createAnswerDto.intAnswer() < 1 || createAnswerDto.intAnswer() > 5)) {
+                throw ClientErrors.invalidScaleValue();
             }
         }
 

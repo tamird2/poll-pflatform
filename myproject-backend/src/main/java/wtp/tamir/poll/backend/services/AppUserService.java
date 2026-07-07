@@ -68,6 +68,9 @@ import java.util.stream.StreamSupport;
 
 
     public AppUserDto create(CreateAppUserDto createAppUser) {
+        if (createAppUser.userName().isBlank() || createAppUser.password().isBlank()) {
+            throw ClientErrors.missingCredentials();
+        }
         AppUser user = toEntity(createAppUser);
         try {
             appUserRepo.save(user);

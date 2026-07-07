@@ -29,7 +29,7 @@ public class Poll {
     @OneToMany(mappedBy = "poll", cascade = CascadeType.ALL)
     private List<Participation> participations = new ArrayList<>();
 
-    @ManyToMany // got help from AI*
+    @ManyToMany // got help from AI for this syntax
     @JoinTable(
             name = "poll_invited_users",
             joinColumns = @JoinColumn(name = "poll_id"),

@@ -111,6 +111,10 @@ public class PollService {
 
 
     public PollDto create(CreatePollDto createPollDto) {
+        if (createPollDto.questions().isEmpty()) {
+            throw ClientErrors.pollNeedsQuestions();
+        }
+
         Poll poll = toEntity(createPollDto);
         if (poll.getDueDate().isBefore(LocalDate.now())) {
             throw ClientErrors.dateAlreadyEnded();

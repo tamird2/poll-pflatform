@@ -74,6 +74,18 @@ public class ClientErrors {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, "date already ended");
     }
 
+    public static ResponseStatusException invalidScaleValue() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "numeric answer must be between 1 and 5");
+    }
+
+    public static ResponseStatusException pollNeedsQuestions() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "poll must have at least one question");
+    }
+
+    public static ResponseStatusException missingCredentials() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "username and password must not be blank");
+    }
+
 
 
 }
