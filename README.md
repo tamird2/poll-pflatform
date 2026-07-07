@@ -1,34 +1,30 @@
-Poll Management Application
-
-Overview
-
-Registered users can create polls made up of several questions, invite others to
-answer them, finish a poll, and view results, also aggragated . The
-project has a Spring Boot REST backend, a React (Vite) frontend, and a MariaDB
-database. It runs locally for development or as Docker containers for production. (h2 for testing)
-
-Architecture
-
-The backend follows Spring's layered structure (controllers, services,
-repositories, dtos, entities)
-secured with HTTP Basic auth.
-
-Entities:
-Poll (contains list of Question)
-Participation (contains list ofAnswers)
-App user
-each has a service and a repository
-
-dtos for any action that can be done (creating entity, getting info...)
-
-only 2 controllers:
-App User Controller
-POll Controller
+Overview:
+This application allows registered users to create polls with multiple questions, invite others to participate, 
+and view both individual and aggregated results.
 
 
+Architecture:
+The backend follows a standard Spring layered structure (Controllers, Services, Repositories, DTOs, and Entities).
 
-Extra features:
 
-questions of type date, uses browser build in "date view" in front end
-annonymus poles 
-unregister/ delete user, deletes all poles and removes invitations
+Main Components:
+
+Entities: Poll (contains Questions), Participation (contains Answers), and AppUser.
+
+Structure: Each entity has its own service and repository. DTOs are used for all actions, such as creating entities or fetching data.
+
+Controllers: The application uses two main controllers: AppUserController and PollController.
+
+
+Extra Features:
+
+Date Questions: question of type date (uses browsers build in "date view").
+
+Anonymous Polls: Option to create polls without tracking identities.
+
+Account Management: Users can unregister their own accounts (directly from nav menu).
+
+
+AI mention:
+used AI as a technical consultant to help me learn, When I got stuck or had trouble debugging,
+I used it to explain concepts and identify my own logic errors, and it helped in some of the bootstrap syntax/logic.
