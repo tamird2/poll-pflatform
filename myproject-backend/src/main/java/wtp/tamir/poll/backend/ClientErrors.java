@@ -6,7 +6,7 @@ import org.springframework.http.HttpStatus;
 public class ClientErrors {
 
     public static ResponseStatusException unauthorized() {
-        return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "valid Basic credentials required");
+        return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "invalid credentials ");
     }
 
     public static ResponseStatusException pollNotFound(long id) {
@@ -86,6 +86,24 @@ public class ClientErrors {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, "username and password must not be blank");
     }
 
+    public static ResponseStatusException pollTitleEmpty() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "fill the poll name");
+    }
 
+    public static ResponseStatusException emptyDueDate() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "date must be filled");
+    }
+
+    public static ResponseStatusException noInviteesProvided() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "you must invite at least one user");
+    }
+
+    public static ResponseStatusException questionTextEmpty() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "question text must not be empty");
+    }
+
+    public static ResponseStatusException questionTypeRequired() {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, "question type must be specified");
+    }
 
 }

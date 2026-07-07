@@ -1,13 +1,15 @@
 import {useRef, useState} from "react";
 import {loggedOut, useAuthContext} from "../context/AuthContextProvider.jsx";
 import * as PollProjectApi from "../api/PollProjectApi.js";
+import {useNavigate} from "react-router";
+
 
 export default function LoginPage() {
     const { auth, setAuth } = useAuthContext();
     const [createAccount, setCreateAccount] = useState(false);
     const name = useRef(undefined);
     const password = useRef(undefined);
-
+    const navigate = useNavigate();
     function logOut() {
         setAuth(loggedOut);
     }
@@ -17,6 +19,7 @@ export default function LoginPage() {
         await PollProjectApi.logIn(newAuth);
         newAuth.loggedIn = true;
         setAuth(newAuth);
+        navigate("/polls");
     }
 
     async function register() {
@@ -24,6 +27,7 @@ export default function LoginPage() {
         await PollProjectApi.registerUser({userName: newAuth.name, password: newAuth.password});
         newAuth.loggedIn = true;
         setAuth(newAuth);
+        navigate("/polls");
     }
 
     if (auth.loggedIn) {

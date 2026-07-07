@@ -56,6 +56,10 @@ import wtp.tamir.poll.backend.repositories.ParticipationRepository;
             throw ClientErrors.alreadyParticipated();
         }
 
+        if (createParticipationDto.answers() == null || createParticipationDto.answers().isEmpty()) {
+            throw ClientErrors.missingAnswers();
+        }
+
         for (Question question : poll.getQuestions()) {
             boolean answered = createParticipationDto.answers().stream()
                     .anyMatch(a -> a.questionId() == question.getQuestionId());

@@ -8,8 +8,6 @@ import wtp.tamir.poll.backend.ClientErrors;
 import wtp.tamir.poll.backend.PollStatus;
 import wtp.tamir.poll.backend.dtos.*;
 import wtp.tamir.poll.backend.entities.*;
-import wtp.tamir.poll.backend.dtos.*;
-import wtp.tamir.poll.backend.entities.*;
 import wtp.tamir.poll.backend.repositories.AppUserRepository;
 import wtp.tamir.poll.backend.repositories.PollRepository;
 import wtp.tamir.poll.backend.repositories.QuestionRepository;
@@ -111,14 +109,22 @@ public class PollService {
 
 
     public PollDto create(CreatePollDto createPollDto) {
-        if (createPollDto.questions().isEmpty()) {
+        if (createPollDto.questions() == null || createPollDto.questions().isEmpty()) {
             throw ClientErrors.pollNeedsQuestions();
         }
 
         Poll poll = toEntity(createPollDto);
+        if (poll.getDueDate() == null) {
+            throw ClientErrors.emptyDueDate();
+        }
         if (poll.getDueDate().isBefore(LocalDate.now())) {
             throw ClientErrors.dateAlreadyEnded();
         }
+
+        if(poll.getTitle() == null||poll.getTitle().isEmpty()) {
+            throw ClientErrors.pollTitleEmpty();
+        }
+
 
         try {
             pollRepo.save(poll);
@@ -138,6 +144,16 @@ public class PollService {
                 throw ClientErrors.notOwner();
             }
 
+            if (updatePollDto.title() == null || updatePollDto.title().isEmpty()) {
+                throw ClientErrors.pollTitleEmpty();
+            }
+            if (updatePollDto.dueDate() == null) {
+                throw ClientErrors.emptyDueDate();
+            }
+            if (updatePollDto.dueDate().isBefore(LocalDate.now())) {
+                throw ClientErrors.dateAlreadyEnded();
+            }
+
             pollRepo.findByTitle(updatePollDto.title())
                     .filter(existing -> !existing.getPollId().equals(pollId))
                     .ifPresent(existing -> { throw ClientErrors.pollTitleTaken(updatePollDto.title()); });
@@ -155,6 +171,10 @@ public class PollService {
         Poll poll = pollRepo.findByPollId(pollId).orElseThrow(() -> ClientErrors.pollNotFound(pollId));
         if (Long.compare(poll.getCreator().getUserId(), appUserService.getCurrentUserEntity().getUserId()) != 0) {
             throw ClientErrors.notOwner();
+        }
+
+        if (inviteDto.userNames() == null || inviteDto.userNames().isEmpty()) {
+            throw ClientErrors.noInviteesProvided();
         }
 
         for (String userName : inviteDto.userNames()) {
