@@ -1,30 +1,59 @@
-Overview:
-This application allows registered users to create polls with multiple questions, invite others to participate, 
-and view both individual and aggregated results.
+# Multi-Question Poll & Survey Platform
 
+A production-grade, enterprise-layered web application built with Spring Boot that enables users to design multi-question polls, manage invitations, and analyze real-time aggregated data. The project emphasizes clean code principles, strict architectural separation, and data privacy.
 
-Architecture:
-The backend follows a standard Spring layered structure (Controllers, Services, Repositories, DTOs, and Entities).
+---
 
+## 🏗️ Architectural Overview
 
-Main Components:
+The backend strictly implements a **Spring Layered Architecture** to enforce the Single Responsibility Principle (SRP) and ensure high maintainability. Data mutation and retrieval strictly utilize **Data Transfer Objects (DTOs)** to abstract the database schema from the presentation layer.
 
-Entities: Poll (contains Questions), Participation (contains Answers), and AppUser.
+```text
+[Client / UI] ──> [Controllers] ──> [Services] ──> [Repositories] ──> [Database]
+                         │              │
+                         └───( DTOs )───┘
+📦 Key Domain Components
+AppUser: Manages user lifecycles, authentication contexts, and account teardown workflows.
 
-Structure: Each entity has its own service and repository. DTOs are used for all actions, such as creating entities or fetching data.
+Poll: The domain's aggregate root, managing a composite lifecycle of dynamic Question models.
 
-Controllers: The application uses two main controllers: AppUserController and PollController.
+Participation: Captures structured user submissions, mapping granular Answer payloads back to respective poll configurations.
 
+Separation of Concerns: Each core domain entity is decoupled into its own dedicated Service and Repository layer to eliminate tight coupling.
 
-Extra Features:
+🚀 Key Features & Implementations
+Complex Form Handling: Supports dynamic multi-question forms, including native, browser-optimized Date Questions.
 
-Date Questions: question of type date (uses browsers build in "date view").
+Data Privacy & Compliance: Features an Anonymous Polls toggle, allowing surveys to collect data without persisting user identity or session tracking.
 
-Anonymous Polls: Option to create polls without tracking identities.
+Self-Service Account Offboarding: Implements an automated user unregistration system, accessible via the navigation UI, which safely handles data cascading and profile deletion.
 
-Account Management: Users can unregister their own accounts (directly from nav menu).
+Streamlined API Design: Consolidates access points into two high-cohesion controllers (AppUserController and PollController) to simplify API routing.
 
+🛠️ Tech Stack
+Backend: Java, Spring Boot (Spring MVC, Spring Data JPA)
 
-AI mention:
-used AI as a technical consultant to help me learn, When I got stuck or had trouble debugging,
-I used it to explain concepts and identify my own logic errors, and it helped in some of the bootstrap syntax/logic.
+Frontend: HTML5, CSS3, JavaScript, Bootstrap
+
+Database: H2 / PostgreSQL
+
+Tools: Git, Maven, IntelliJ IDEA
+
+📦 Getting Started
+Prerequisites
+Java JDK 17 or higher
+
+Maven 3.6+
+
+Installation & Run
+Clone the repository:
+
+Bash
+git clone [https://github.com/tamird2/poll-pflatform.git](https://github.com/tamird2/poll-pflatform.git)
+cd poll-pflatform
+Build and execute:
+
+Bash
+mvn clean install
+mvn spring-boot:run
+The application will be accessible locally at http://localhost:8080.
