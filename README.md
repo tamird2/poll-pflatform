@@ -1,59 +1,58 @@
-# Multi-Question Poll & Survey Platform
+# Poll & Survey Platform
 
-A production-grade, enterprise-layered web application built with Spring Boot that enables users to design multi-question polls, manage invitations, and analyze real-time aggregated data. The project emphasizes clean code principles, strict architectural separation, and data privacy.
+University project: a web application for creating polls with several questions, inviting participants and viewing individual and aggregated results.
 
----
+## Features
 
-## 🏗️ Architectural Overview
+- Register, log in and delete your own account
+- Create polls with several questions of four types: text, yes/no, integer and date
+- Invite other users, let them participate, and finish a poll
+- Anonymous polls: results are shown without participant names
+- Per-poll results and aggregated results
+- REST API documented with OpenAPI (Swagger UI)
 
-The backend strictly implements a **Spring Layered Architecture** to enforce the Single Responsibility Principle (SRP) and ensure high maintainability. Data mutation and retrieval strictly utilize **Data Transfer Objects (DTOs)** to abstract the database schema from the presentation layer.
+## Tech stack
+
+| Part | Technology |
+| --- | --- |
+| Backend | Java 25, Spring Boot (Web MVC, Data JPA, Security with HTTP Basic and BCrypt), springdoc-openapi |
+| Database | MariaDB (H2 in-memory for tests) |
+| Frontend | React 19, React Router, Vite, Bootstrap 5 |
+| Tooling | Maven, Docker Compose |
+
+## Architecture
+
+The backend is layered: controllers (`AppUserController`, `PollController`) call services, which use Spring Data repositories. Requests and responses use DTOs, so the entities (`AppUser`, `Poll`, `Question`, `Participation`, `Answer`) are not exposed directly.
 
 ```text
-[Client / UI] ──> [Controllers] ──> [Services] ──> [Repositories] ──> [Database]
-                         │              │
-                         └───( DTOs )───┘
-📦 Key Domain Components
-AppUser: Manages user lifecycles, authentication contexts, and account teardown workflows.
+Frontend (React) -> Controllers -> Services -> Repositories -> MariaDB
+                         \__ DTOs __/
+```
 
-Poll: The domain's aggregate root, managing a composite lifecycle of dynamic Question models.
+## Run with Docker
 
-Participation: Captures structured user submissions, mapping granular Answer payloads back to respective poll configurations.
+```bash
+docker compose up --build
+```
 
-Separation of Concerns: Each core domain entity is decoupled into its own dedicated Service and Repository layer to eliminate tight coupling.
+- Frontend: http://localhost
+- Backend API: http://localhost:8080
+- Swagger UI: http://localhost:8080/swagger-ui/index.html
+- Adminer (database viewer): http://localhost:7070
 
-🚀 Key Features & Implementations
-Complex Form Handling: Supports dynamic multi-question forms, including native, browser-optimized Date Questions.
+The database password defaults to a local development value. Set `DB_PASSWORD` before starting to use your own.
 
-Data Privacy & Compliance: Features an Anonymous Polls toggle, allowing surveys to collect data without persisting user identity or session tracking.
+## Run without Docker
 
-Self-Service Account Offboarding: Implements an automated user unregistration system, accessible via the navigation UI, which safely handles data cascading and profile deletion.
+1. Start a MariaDB instance, for example `docker compose -f myproject-backend/db/docker-compose.yml up`.
+2. Backend: `cd myproject-backend && mvn spring-boot:run` (needs JDK 25 and Maven).
+3. Frontend: `cd myproject-frontend && npm install && npm run dev`.
 
-Streamlined API Design: Consolidates access points into two high-cohesion controllers (AppUserController and PollController) to simplify API routing.
+## Tests
 
-🛠️ Tech Stack
-Backend: Java, Spring Boot (Spring MVC, Spring Data JPA)
+```bash
+cd myproject-backend
+mvn test
+```
 
-Frontend: HTML5, CSS3, JavaScript, Bootstrap
-
-Database: H2 / PostgreSQL
-
-Tools: Git, Maven, IntelliJ IDEA
-
-📦 Getting Started
-Prerequisites
-Java JDK 17 or higher
-
-Maven 3.6+
-
-Installation & Run
-Clone the repository:
-
-Bash
-git clone [https://github.com/tamird2/poll-pflatform.git](https://github.com/tamird2/poll-pflatform.git)
-cd poll-pflatform
-Build and execute:
-
-Bash
-mvn clean install
-mvn spring-boot:run
-The application will be accessible locally at http://localhost:8080.
+The controller tests run against an in-memory H2 database.
